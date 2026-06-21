@@ -1,0 +1,20 @@
+import mongoose from 'mongoose';
+
+const productSchema = new mongoose.Schema({
+  name: { type: String, required: true, trim: true },
+  description: { type: String, required: true },
+  price: { type: Number, required: true, min: 0 },
+  stockQuantity: { type: Number, required: true, min: 0, default: 0 },
+  category: { type: mongoose.Schema.Types.ObjectId, ref: 'Category', required: true },
+  sizes: [{ type: String, enum: ['XS', 'S', 'M', 'L', 'XL', 'XXL'] }],
+  colors: [{ type: String }],
+  images: [{ type: String }],
+  isActive: { type: Boolean, default: true }
+}, { timestamps: true });
+
+// INDEXING: 
+productSchema.index({ category: 1, price: 1 }); // compound index for category and price to optimize queries filtering by category and sorting by price
+productSchema.index({ name: 'text', description: 'text' }); // text index on name and description for search
+productSchema.index({ isActive: 1 }); // index on isActive to optimize queries filtering by active products
+
+export default mongoose.model('Product', productSchema);
