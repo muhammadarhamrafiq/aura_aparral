@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 const api = axios.create({
-  baseURL: 'http://localhost:5000/api', // Your backend URL
+  baseURL: 'http://localhost:8000/api', // Your backend URL
 });
 
 // Interceptor to attach Admin JWT token if it exists in localStorage

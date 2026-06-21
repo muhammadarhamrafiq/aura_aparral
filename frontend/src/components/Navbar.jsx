@@ -1,14 +1,13 @@
 import { Link, useLocation } from 'react-router';
 import { ShoppingBag, Search, Menu, X } from 'lucide-react';
 import { useState } from 'react';
+import { useCart } from '../context/CartContext';
 
 const Navbar = () => {
   const location = useLocation();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   
-  // TODO: We will connect this to our Cart Context later. 
-  // For now, it's hardcoded to 2 to show you how the badge looks.
-  const cartCount = 2; 
+  const { cartCount } = useCart();
 
   const navLinks = [
     { name: 'Home', path: '/' },
