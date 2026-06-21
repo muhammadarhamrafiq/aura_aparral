@@ -17,4 +17,17 @@ productSchema.index({ category: 1, price: 1 }); // compound index for category a
 productSchema.index({ name: 'text', description: 'text' }); // text index on name and description for search
 productSchema.index({ isActive: 1 }); // index on isActive to optimize queries filtering by active products
 
+/**
+ * Optional: To implement the pesimistic locking with TTL
+
+productSchema.index(
+  { lockedUntil: 1 }, 
+  { 
+    expireAfterSeconds: 0, // Expires exactly at the time specified in lockedUntil
+    partialFilterExpression: { isLocked: true } // Only applies to locked items
+  }
+);
+
+*/
+
 export default mongoose.model('Product', productSchema);
