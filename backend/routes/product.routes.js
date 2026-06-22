@@ -1,10 +1,11 @@
 import express from 'express';
-import { getProducts, getCategories, createProduct, createCategory } from '../controllers/product.controller.js';
+import { getProducts, getCategories, createProduct, createCategory, getProductById } from '../controllers/product.controller.js';
 import { adminAuth } from '../middlewares/auth.middleware.js';
 const router = express.Router();
 
 // Public
 router.get('/', getProducts);
+router.get('/:id', getProductById);
 router.get('/categories', getCategories);
 
 // Admin Protected

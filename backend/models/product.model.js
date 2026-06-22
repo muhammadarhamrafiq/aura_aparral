@@ -16,6 +16,7 @@ const productSchema = new mongoose.Schema({
 productSchema.index({ category: 1, price: 1 }); // compound index for category and price to optimize queries filtering by category and sorting by price
 productSchema.index({ name: 'text', description: 'text' }); // text index on name and description for search
 productSchema.index({ isActive: 1 }); // index on isActive to optimize queries filtering by active products
+productSchema.index({ createdAt: -1 }); // index on createdAt for sorting by newest products
 
 /**
  * Optional: To implement the pesimistic locking with TTL

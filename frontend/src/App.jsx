@@ -10,11 +10,13 @@ import Home from "./pages/user/Home";
 import Shop from "./pages/user/Shop";
 import Checkout from "./pages/user/Checkout";
 import TrackOrder from "./pages/user/TrackOrder";
+import ProductDetails from "./pages/user/ProductDetails"
 
 import AdminLogin from './pages/admin/AdminLogin';
 import AdminDashboard from './pages/admin/AdminDashboard';
 import ManageOrders from './pages/admin/ManageOrders';
 import ManageProducts from './pages/admin/ManageProducts';
+
 
 // Simple Protected Route Component
 const ProtectedAdminRoute = ({ children }) => {
@@ -32,6 +34,7 @@ function App() {
           <Route path="/" element={<StoreLayout />}>
             <Route index element={<Home />} />
             <Route path="/shop" element={<Shop />} />
+            <Route path="product/:id" element={<ProductDetails />} />
             <Route path="/checkout" element={<Checkout />} />
             <Route path="/track-order" element={<TrackOrder />} />
           </Route>
