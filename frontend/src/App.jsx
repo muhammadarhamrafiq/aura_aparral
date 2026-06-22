@@ -1,7 +1,9 @@
-import { BrowserRouter as Router, Routes, Route } from "react-router";
+import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router";
 import { Toaster } from "react-hot-toast";
 
 import StoreLayout from "./layouts/StoreLayout";
+import AdminLayout from "./layouts/AdminLayout";
+
 import {CartProvider} from "./providers/CartProvider";
 
 import Home from "./pages/user/Home";
@@ -9,8 +11,16 @@ import Shop from "./pages/user/Shop";
 import Checkout from "./pages/user/Checkout";
 import TrackOrder from "./pages/user/TrackOrder";
 
-import AdminLogin from "./pages/admin/AdminLogin";
-import AdminDashboard from "./pages/admin/AdminDashboard";
+import AdminLogin from './pages/admin/AdminLogin';
+import AdminDashboard from './pages/admin/AdminDashboard';
+import ManageOrders from './pages/admin/ManageOrders';
+import ManageProducts from './pages/admin/ManageProducts';
+
+// Simple Protected Route Component
+const ProtectedAdminRoute = ({ children }) => {
+  const token = localStorage.getItem('adminToken');
+  return token ? children : <Navigate to="/admin/login" replace />;
+};
 
 function App() {
   return (
@@ -28,7 +38,18 @@ function App() {
 
           {/* ADMIN ROUTES */}
           <Route path="/admin/login" element={<AdminLogin />} />
-          <Route path="/admin/dashboard" element={<AdminDashboard />} />
+          <Route path="/admin" element={
+            <ProtectedAdminRoute>
+              <AdminLayout />
+            </ProtectedAdminRoute>
+          }>
+            <Route path="dashboard" element={<AdminDashboard />} />
+            <Route path="orders" element={<ManageOrders />} />
+            <Route path="products" element={<ManageProducts />} />
+          </Route>
+
+          {/* Fallback Route */}
+          <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </Router>
     </CartProvider>

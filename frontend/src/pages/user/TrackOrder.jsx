@@ -16,8 +16,11 @@ const TrackOrder = () => {
   // Auto-fetch if redirected from Checkout
   useEffect(() => {
     if (email && orderNumber) {
+      // eslint-disable-next-line react-hooks/immutability
       handleTrackOrder(email, orderNumber);
     }
+    
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const handleTrackOrder = async (e, overrideEmail, overrideOrder) => {
@@ -40,6 +43,7 @@ const TrackOrder = () => {
       setOrder(response.data);
     } catch (err) {
       setError('Order not found. Please check your details and try again.');
+      console.error(err)
     } finally {
       setLoading(false);
     }
