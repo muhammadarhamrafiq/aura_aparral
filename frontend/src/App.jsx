@@ -16,6 +16,7 @@ import AdminLogin from './pages/admin/AdminLogin';
 import AdminDashboard from './pages/admin/AdminDashboard';
 import ManageOrders from './pages/admin/ManageOrders';
 import ManageProducts from './pages/admin/ManageProducts';
+import ManageCategories from "./pages/admin/ManageCategories";
 
 
 // Simple Protected Route Component
@@ -48,6 +49,7 @@ function App() {
           }>
             <Route path="dashboard" element={<AdminDashboard />} />
             <Route path="orders" element={<ManageOrders />} />
+            <Route path="categories" element={<ManageCategories />} />
             <Route path="products" element={<ManageProducts />} />
           </Route>
 
